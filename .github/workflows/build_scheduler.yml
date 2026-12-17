@@ -14,10 +14,10 @@ concurrency:
 
 jobs:
   scheduler:
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-latest
     steps:
       - name: Build Scheduler
-        if: github.repository_owner == 'mynameisbogdan' && github.ref == 'refs/heads/develop'
+        if: github.ref == 'refs/heads/develop'
         run: |
           if [ -n "${{ secrets.PAUSE_EXTERNAL_TRIGGER_SONARR_DEVELOP }}" ]; then
             echo "**** Github secret PAUSE_EXTERNAL_TRIGGER_SONARR_DEVELOP is set; skipping trigger. ****"

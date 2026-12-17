@@ -9,7 +9,7 @@ on:
         type: string
         default: 'build'
   schedule:
-    - cron: '0 12 1 * *'
+    - cron: '0 12 * * 1'
   pull_request:
     paths:
       - ".github/workflows/build.yml"
@@ -248,10 +248,33 @@ jobs:
           path: _artifacts/**/*
           if-no-files-found: error
 
+  migration-guard:
+    needs: prepare
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ github.repository_owner }}/Sonarr
+          ref: ${{ needs.prepare.outputs.build_branch }}
+          fetch-depth: 0
+
+      - name: Fail if the build branch adds a migration
+        run: |
+          git fetch --no-tags https://github.com/Sonarr/Sonarr.git develop
+          added=$(git diff --name-only --diff-filter=A FETCH_HEAD...HEAD -- src/NzbDrone.Core/Datastore/Migration/)
+          if [ -n "$added" ]; then
+            echo "::error::Build branch adds migrations that upstream develop does not have"
+            echo "$added"
+            exit 1
+          fi
+          echo "No migrations added versus Sonarr/Sonarr develop"
+
   docker:
     needs:
       - prepare
       - package
+      - migration-guard
     runs-on: ubuntu-latest
     permissions:
       contents: read
