@@ -119,7 +119,7 @@ icu-libs                                                     78.3-r0           a
 jq                                                           1.8.2-r0          apk                      
 keyutils-libs                                                1.6.3-r4          apk                      
 krb5-conf                                                    1.0-r2            apk                      
-krb5-libs                                                    1.22.4-r0         apk                      
+krb5-libs                                                    1.22.5-r0         apk                      
 libapk                                                       3.0.12-r0         apk                      
 libcom_err                                                   1.47.4-r0         apk                      
 libcrypto3                                                   3.5.10-r0         apk                      
